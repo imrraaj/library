@@ -41,6 +41,8 @@ export const TableOfContents: QuartzTransformerPlugin<Partial<Options>> = (userO
               visit(tree, "heading", (node) => {
                 if (node.depth <= opts.maxDepth) {
                   const text = toString(node)
+                    .replace(/<[^>]+>/g, "")
+                    .trim()
                   highestDepth = Math.min(highestDepth, node.depth)
                   toc.push({
                     depth: node.depth,
